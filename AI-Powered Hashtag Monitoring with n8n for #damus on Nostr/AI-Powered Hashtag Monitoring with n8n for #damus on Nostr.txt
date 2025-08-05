@@ -1,0 +1,37 @@
+📊 Case Study: AI-Powered Hashtag Monitoring with n8n for #damus on Nostr
+🧩 Challenge
+The client wanted to analyze public sentiment and user conversations around the #damus hashtag on the decentralized social network Nostr, and distribute summarized insights across Gmail and Telegram automatically.
+
+🚀 Solution
+Using n8n, an automated workflow was built that:
+
+Reads #damus posts from Nostr using a community node.
+
+Aggregates content and feeds it to Google Gemini AI via LangChain nodes to:
+
+Extract themes
+
+Identify common threads
+
+Generate detailed reports with actionable insights
+
+Formats the AI output into HTML.
+
+Distributes the results via Gmail and Telegram, ensuring all stakeholders are informed in real time.
+
+💡 Outcome
+AI-generated insights were produced in seconds after each data fetch.
+
+Reports were shared daily without manual work.
+
+Enabled product teams and community managers to track trends and sentiment around the #damus ecosystem.
+
+🛠️ Tech Stack
+n8n + custom nodes (Nostr, LangChain)
+
+Google Gemini API
+
+Gmail API
+
+Telegram Bot API
+

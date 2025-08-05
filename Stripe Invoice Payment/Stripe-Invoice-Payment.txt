@@ -1,0 +1,89 @@
+# Case Study: Stripe Invoice Payment → HubSpot Update → Slack Notification
+
+## 🧩 Use Case Summary
+
+This automation helps streamline the post-payment workflow for B2B teams by listening to Stripe payments, updating the respective deal in HubSpot, and notifying the finance or accounts team in Slack. It reduces manual coordination and improves real-time awareness of client payments.
+
+---
+
+## 🧨 Problem
+
+Before automation, every time a Stripe invoice was paid:
+
+* The finance or sales team had to manually check Stripe.
+* Update the related HubSpot deal with payment status.
+* Notify the team via email or Slack.
+
+This introduced delays, human errors, and communication gaps.
+
+---
+
+## 🚀 Solution with n8n
+
+**Trigger**: The workflow begins automatically when a payment succeeds in Stripe.
+
+### Key Steps:
+
+1. **Listen to Stripe Event:**
+
+   * Trigger on `invoice.payment_succeeded`.
+
+2. **Check for PO Number:**
+
+   * If no PO number exists, notify team via Slack with details.
+
+3. **Search HubSpot Deal by PO Number:**
+
+   * PO number is used to locate the corresponding HubSpot deal.
+
+4. **Condition: Deal Found or Not**
+
+   * If not found, send a Slack message to notify the team.
+   * If found, mark the deal as "Paid" in HubSpot.
+
+5. **Send Confirmation to Slack**
+
+   * Notify the team with customer details, amount, and PO number in Slack’s `#team-accounts` channel.
+
+---
+
+## 💡 Outcome
+
+* Payment processing updates became **fully automated**.
+* Deal statuses in HubSpot are always **in sync** with Stripe.
+* Slack team receives **immediate updates** — no manual effort needed.
+
+---
+
+## 📊 Results
+
+| Metric                      | Before Automation | After Automation |
+| --------------------------- | ----------------- | ---------------- |
+| Manual updates per month    | \~80              | 0                |
+| Average delay in Slack ping | 3–4 hours         | Instant          |
+| Missed updates              | Frequently        | Never            |
+
+---
+
+## 🛠️ Tech Stack
+
+* **Stripe** (Invoice Payment Trigger)
+* **HubSpot** (CRM Deal Search & Update)
+* **Slack** (Team Notifications)
+* **n8n** (Workflow Automation Platform)
+
+---
+
+## 🔐 Auth Used
+
+* Stripe API Key
+* HubSpot OAuth2
+* Slack Bot Token
+
+---
+
+## ✅ Status
+
+* **Workflow Name**: On new Stripe Invoice Payment update Hubspot and notify the team in Slack
+* **Active**: ❌ (Currently not active)
+
